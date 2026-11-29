@@ -18,6 +18,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 import pe.mypeinventario.service.ClienteService;
+import pe.mypeinventario.service.ConsultaVentaService;
 import pe.mypeinventario.service.ConsultaCatalogoService;
 import pe.mypeinventario.service.CuentaService;
 import pe.mypeinventario.service.ProveedorService;
@@ -34,6 +35,7 @@ class WebVentasComprasTest {
     @Autowired private ConsultaCatalogoService consulta;
     @Autowired private ProveedorService proveedorService;
     @Autowired private ClienteService clienteService;
+    @Autowired private ConsultaVentaService consultaVentaService;
 
     private MockMvc mvc;
 
@@ -144,6 +146,13 @@ class WebVentasComprasTest {
         assertThat(venta).contains("S/ 239.20").contains("S/ 215.28").contains("IGV incluido")
                 .contains("Yape").contains("Poco stock después de esta venta")
                 .contains("Polo básico (POL-M-AZU): quedan 2, el mínimo es 5");
+        Long ventaId = Long.valueOf(destinoVenta.substring("/ventas/".length()));
+        Long detalleId = consultaVentaService.obtenerVenta(ventaId).lineas().get(0).detalleId();
+        mvc.perform(post("/ventas/{ventaId}/lineas/{detalleId}/devolucion", ventaId, detalleId)
+                        .session(sesion).param("cantidad", "1").param("motivo", "Talla incorrecta"))
+                .andExpect(redirectedUrl(destinoVenta));
+        assertThat(cuerpo(mvc.perform(get(destinoVenta).session(sesion)).andExpect(status().isOk())))
+                .contains("Historial de devoluciones").contains("Talla incorrecta").contains("S/ 215.28");
         assertThat(cuerpo(mvc.perform(get("/ventas").session(sesion)))).contains("Yape").contains("S/ 215.28");
         assertThat(cuerpo(mvc.perform(get("/compras").session(sesion)))).contains("Textiles Gamarra SAC");
     }

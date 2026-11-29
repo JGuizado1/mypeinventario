@@ -26,6 +26,7 @@ import pe.mypeinventario.exception.OperacionInvalidaException;
 import pe.mypeinventario.exception.RecursoNoEncontradoException;
 import pe.mypeinventario.exception.StockInsuficienteException;
 import pe.mypeinventario.repository.CategoriaRepository;
+import pe.mypeinventario.repository.DevolucionClienteRepository;
 import pe.mypeinventario.repository.ProductoItemRepository;
 import pe.mypeinventario.repository.TiendaRepository;
 import pe.mypeinventario.service.dto.LineaVenta;
@@ -50,6 +51,8 @@ class AjustesDevolucionesServiceTest {
     @Autowired private TiendaRepository tiendaRepository;
     @Autowired private CategoriaRepository categoriaRepository;
     @Autowired private ProductoItemRepository productoRepository;
+    @Autowired private DevolucionClienteRepository devolucionRepository;
+    @Autowired private ConsultaVentaService consultaVentaService;
 
     private Long tiendaId;
     private Long varianteId;
@@ -96,6 +99,24 @@ class AjustesDevolucionesServiceTest {
         assertThat(devolucion.getDetalleVenta().getId()).isEqualTo(detalleId);
         assertThat(devolucion.getMotivo()).isEqualTo("Talla incorrecta");
         assertThat(consultaService.consultarStock(varianteId)).isEqualTo(7);
+        var registro = devolucionRepository.findByVentaIdOrderByFechaDescIdDesc(ventaId).get(0);
+        assertThat(registro.getDetalleVenta().getId()).isEqualTo(detalleId);
+        assertThat(registro.getMovimiento().getId()).isEqualTo(devolucion.getId());
+        assertThat(registro.getCantidad()).isEqualTo(1);
+        assertThat(consultaVentaService.listarDevoluciones(ventaId)).hasSize(1)
+                .first().satisfies(resumen -> {
+                    assertThat(resumen.sku()).isEqualTo("POL-M-AZU");
+                    assertThat(resumen.motivo()).isEqualTo("Talla incorrecta");
+                });
+    }
+
+    @Test
+    void unMotivoDemasiadoLargoNoCreaDevolucionNiModificaElStock() {
+        assertThatThrownBy(() -> devolucionService.registrarDevolucion(
+                ventaId, detalleId, 1, "x".repeat(256)))
+                .isInstanceOf(OperacionInvalidaException.class);
+        assertThat(devolucionRepository.findByVentaIdOrderByFechaDescIdDesc(ventaId)).isEmpty();
+        assertThat(consultaService.consultarStock(varianteId)).isEqualTo(6);
     }
 
     @Test

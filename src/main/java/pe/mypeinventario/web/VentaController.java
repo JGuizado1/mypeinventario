@@ -70,7 +70,9 @@ public class VentaController {
 
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, HttpSession session, Model model) {
-        model.addAttribute("venta", fachada.venta(SesionWeb.de(session).exigirUsuario().id(), id));
+        Long comercianteId = SesionWeb.de(session).exigirUsuario().id();
+        model.addAttribute("venta", fachada.venta(comercianteId, id));
+        model.addAttribute("devoluciones", fachada.devoluciones(comercianteId, id));
         return "venta";
     }
 
