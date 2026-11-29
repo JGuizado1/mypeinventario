@@ -5,12 +5,7 @@ import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import pe.mypeinventario.config.ParametrosTributarios;
-import pe.mypeinventario.decorator.CalculoImporte;
 import pe.mypeinventario.decorator.DesgloseIgv;
-import pe.mypeinventario.decorator.DescuentoMontoFijo;
-import pe.mypeinventario.decorator.DescuentoPorcentual;
-import pe.mypeinventario.decorator.ImporteBase;
 import pe.mypeinventario.domain.Cliente;
 import pe.mypeinventario.domain.DetalleVenta;
 import pe.mypeinventario.domain.MovimientoInventario;
@@ -25,11 +20,16 @@ import pe.mypeinventario.repository.ClienteRepository;
 import pe.mypeinventario.repository.TiendaRepository;
 import pe.mypeinventario.repository.VentaPuntoRepository;
 import pe.mypeinventario.service.InventarioService;
+import pe.mypeinventario.service.CalculadorTotalVenta;
 import pe.mypeinventario.service.VentaService;
 import pe.mypeinventario.service.dto.LineaVenta;
 import pe.mypeinventario.service.dto.SolicitudVenta;
 
-/** Implementación de {@link VentaService}. */
+/**
+ * Coordina el registro de una venta y la salida de stock en una transacción.
+ * Delega descuentos e IGV a {@link CalculadorTotalVenta}; si falla una línea,
+ * no se confirma la venta ni ninguno de sus movimientos.
+ */
 @Service
 public class VentaServiceImpl implements VentaService {
 
@@ -39,7 +39,7 @@ public class VentaServiceImpl implements VentaService {
     private final VariantesDeTienda variantesDeTienda;
     private final InventarioService inventarioService;
     private final CreadorMovimiento creadorVenta;
-    private final ParametrosTributarios parametrosTributarios;
+    private final CalculadorTotalVenta calculadorTotal;
     private final Clock reloj;
 
     public VentaServiceImpl(TiendaRepository tiendaRepository,
@@ -48,7 +48,7 @@ public class VentaServiceImpl implements VentaService {
                             VariantesDeTienda variantesDeTienda,
                             InventarioService inventarioService,
                             @Qualifier("creadorVenta") CreadorMovimiento creadorVenta,
-                            ParametrosTributarios parametrosTributarios,
+                            CalculadorTotalVenta calculadorTotal,
                             Clock reloj) {
         this.tiendaRepository = tiendaRepository;
         this.clienteRepository = clienteRepository;
@@ -56,7 +56,7 @@ public class VentaServiceImpl implements VentaService {
         this.variantesDeTienda = variantesDeTienda;
         this.inventarioService = inventarioService;
         this.creadorVenta = creadorVenta;
-        this.parametrosTributarios = parametrosTributarios;
+        this.calculadorTotal = calculadorTotal;
         this.reloj = reloj;
     }
 
@@ -73,7 +73,9 @@ public class VentaServiceImpl implements VentaService {
             // El precio se congela en la línea: un cambio posterior no altera esta venta.
             venta.agregarDetalle(new DetalleVenta(null, variante, linea.cantidad(), variante.getPrecioVenta()));
         }
-        aplicarImporteFinal(venta, solicitud);
+        DesgloseIgv desglose = calculadorTotal.calcular(venta.getSubtotal(),
+                solicitud.descuentoPorcentaje(), solicitud.descuentoMonto());
+        venta.aplicarImporteFinal(desglose.total(), desglose.igv());
 
         // Se guarda primero la venta (y sus líneas, por cascada) para que cada movimiento
         // pueda referirse a una línea ya persistida.
@@ -98,16 +100,4 @@ public class VentaServiceImpl implements VentaService {
         return cliente;
     }
 
-    /** Arma la cadena de decoradores (porcentual y luego monto fijo) y desglosa el IGV. */
-    private void aplicarImporteFinal(VentaPunto venta, SolicitudVenta solicitud) {
-        CalculoImporte importe = new ImporteBase(venta.getSubtotal());
-        if (solicitud.descuentoPorcentaje() != null) {
-            importe = new DescuentoPorcentual(importe, solicitud.descuentoPorcentaje());
-        }
-        if (solicitud.descuentoMonto() != null) {
-            importe = new DescuentoMontoFijo(importe, solicitud.descuentoMonto());
-        }
-        DesgloseIgv desglose = DesgloseIgv.desde(importe.importe(), parametrosTributarios.getIgv());
-        venta.aplicarImporteFinal(desglose.total(), desglose.igv());
-    }
 }

@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.mypeinventario.domain.DetalleVenta;
+import pe.mypeinventario.domain.DevolucionCliente;
 import pe.mypeinventario.domain.MovimientoInventario;
 import pe.mypeinventario.domain.TipoMovimiento;
 import pe.mypeinventario.domain.VentaPunto;
@@ -12,6 +13,7 @@ import pe.mypeinventario.exception.RecursoNoEncontradoException;
 import pe.mypeinventario.factory.CreadorMovimiento;
 import pe.mypeinventario.factory.OrigenMovimiento;
 import pe.mypeinventario.repository.MovimientoInventarioRepository;
+import pe.mypeinventario.repository.DevolucionClienteRepository;
 import pe.mypeinventario.repository.VentaPuntoRepository;
 import pe.mypeinventario.service.DevolucionService;
 import pe.mypeinventario.service.InventarioService;
@@ -22,15 +24,18 @@ public class DevolucionServiceImpl implements DevolucionService {
 
     private final VentaPuntoRepository ventaRepository;
     private final MovimientoInventarioRepository movimientoRepository;
+    private final DevolucionClienteRepository devolucionRepository;
     private final InventarioService inventarioService;
     private final CreadorMovimiento creadorDevolucion;
 
     public DevolucionServiceImpl(VentaPuntoRepository ventaRepository,
                                  MovimientoInventarioRepository movimientoRepository,
+                                 DevolucionClienteRepository devolucionRepository,
                                  InventarioService inventarioService,
                                  @Qualifier("creadorDevolucion") CreadorMovimiento creadorDevolucion) {
         this.ventaRepository = ventaRepository;
         this.movimientoRepository = movimientoRepository;
+        this.devolucionRepository = devolucionRepository;
         this.inventarioService = inventarioService;
         this.creadorDevolucion = creadorDevolucion;
     }
@@ -38,6 +43,9 @@ public class DevolucionServiceImpl implements DevolucionService {
     @Override
     @Transactional
     public MovimientoInventario registrarDevolucion(Long ventaId, Long detalleVentaId, int cantidad, String motivo) {
+        if (motivo != null && motivo.strip().length() > 255) {
+            throw new OperacionInvalidaException("El motivo no puede superar 255 caracteres");
+        }
         VentaPunto venta = ventaRepository.findById(ventaId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Venta", ventaId));
         // La línea se busca dentro de su venta: es una composición y se accede por su raíz.
@@ -56,6 +64,8 @@ public class DevolucionServiceImpl implements DevolucionService {
         }
 
         MovimientoInventario movimiento = creadorDevolucion.crear(OrigenMovimiento.deVenta(detalle), cantidad, motivo);
-        return inventarioService.registrarMovimiento(detalle.getVariante().getId(), movimiento);
+        MovimientoInventario registrado = inventarioService.registrarMovimiento(detalle.getVariante().getId(), movimiento);
+        devolucionRepository.save(new DevolucionCliente(venta, detalle, registrado));
+        return registrado;
     }
 }

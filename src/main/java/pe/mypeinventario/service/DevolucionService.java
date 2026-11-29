@@ -5,8 +5,8 @@ import pe.mypeinventario.exception.OperacionInvalidaException;
 import pe.mypeinventario.exception.RecursoNoEncontradoException;
 
 /**
- * Devoluciones de clientes. Solo reponen stock: no modifican el total de la
- * venta original ni reembolsan dinero.
+ * Devoluciones de clientes. Guardan un registro comercial vinculado al movimiento
+ * que repone stock; no modifican el total de la venta ni reembolsan dinero.
  */
 public interface DevolucionService {
 

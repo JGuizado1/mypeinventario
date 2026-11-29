@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.mypeinventario.consulta.LineaVentaResumen;
+import pe.mypeinventario.consulta.DevolucionResumen;
 import pe.mypeinventario.consulta.VentaResumen;
 import pe.mypeinventario.domain.DetalleVenta;
 import pe.mypeinventario.domain.TipoMovimiento;
@@ -12,6 +13,7 @@ import pe.mypeinventario.domain.VarianteSKU;
 import pe.mypeinventario.domain.VentaPunto;
 import pe.mypeinventario.exception.RecursoNoEncontradoException;
 import pe.mypeinventario.repository.MovimientoInventarioRepository;
+import pe.mypeinventario.repository.DevolucionClienteRepository;
 import pe.mypeinventario.repository.ProductoItemRepository;
 import pe.mypeinventario.repository.TiendaRepository;
 import pe.mypeinventario.repository.VentaPuntoRepository;
@@ -29,14 +31,17 @@ public class ConsultaVentaServiceImpl implements ConsultaVentaService {
     private final TiendaRepository tiendaRepository;
     private final ProductoItemRepository productoRepository;
     private final MovimientoInventarioRepository movimientoRepository;
+    private final DevolucionClienteRepository devolucionRepository;
 
     public ConsultaVentaServiceImpl(VentaPuntoRepository ventaRepository, TiendaRepository tiendaRepository,
                                     ProductoItemRepository productoRepository,
-                                    MovimientoInventarioRepository movimientoRepository) {
+                                    MovimientoInventarioRepository movimientoRepository,
+                                    DevolucionClienteRepository devolucionRepository) {
         this.ventaRepository = ventaRepository;
         this.tiendaRepository = tiendaRepository;
         this.productoRepository = productoRepository;
         this.movimientoRepository = movimientoRepository;
+        this.devolucionRepository = devolucionRepository;
     }
 
     @Override
@@ -52,6 +57,15 @@ public class ConsultaVentaServiceImpl implements ConsultaVentaService {
         return ventaRepository.findById(ventaId)
                 .map(this::resumir)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Venta", ventaId));
+    }
+
+    @Override
+    public List<DevolucionResumen> listarDevoluciones(Long ventaId) {
+        return devolucionRepository.findByVentaIdOrderByFechaDescIdDesc(ventaId).stream()
+                .map(devolucion -> new DevolucionResumen(devolucion.getId(),
+                        devolucion.getDetalleVenta().getId(), devolucion.getDetalleVenta().getVariante().getSku(),
+                        devolucion.getCantidad(), devolucion.getFecha(), devolucion.getMotivo()))
+                .toList();
     }
 
     private VentaResumen resumir(VentaPunto venta) {

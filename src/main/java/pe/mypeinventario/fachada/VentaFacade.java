@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import pe.mypeinventario.consulta.ClienteResumen;
+import pe.mypeinventario.consulta.DevolucionResumen;
 import pe.mypeinventario.consulta.LineaVentaResumen;
 import pe.mypeinventario.consulta.ProductoResumen;
 import pe.mypeinventario.consulta.ResultadoVenta;
@@ -62,6 +63,12 @@ public class VentaFacade {
             throw new RecursoNoEncontradoException("Venta", ventaId);
         }
         return venta;
+    }
+
+    /** Devuelve el historial de una venta solo después de verificar su propietario. */
+    public List<DevolucionResumen> devoluciones(Long comercianteId, Long ventaId) {
+        venta(comercianteId, ventaId);
+        return consultaVenta.listarDevoluciones(ventaId);
     }
 
     /** @return los productos activos de la tienda, con sus variantes y su stock, para elegir qué vender */

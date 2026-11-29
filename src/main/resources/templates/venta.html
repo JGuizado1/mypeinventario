@@ -58,7 +58,7 @@
                             <input class="entrada-chica" type="number" min="1" th:max="${l.porDevolver()}" step="1"
                                    name="cantidad" required inputmode="numeric"
                                    th:attr="aria-label=${'Unidades a devolver de ' + l.producto + ' ' + l.sku}">
-                            <input type="text" name="motivo" placeholder="Motivo (opcional)"
+                            <input type="text" name="motivo" maxlength="255" placeholder="Motivo (opcional)"
                                    th:attr="aria-label=${'Motivo de la devolución de ' + l.sku}">
                             <button class="btn btn-chico btn-claro" type="submit">Devolver</button>
                         </form>
@@ -71,6 +71,22 @@
 
         <p class="nota">Una devolución solo repone el stock de la variante: no cambia el total de la venta
             ni devuelve dinero.</p>
+
+        <section th:if="${!#lists.isEmpty(devoluciones)}" aria-labelledby="historial-devoluciones">
+            <h2 id="historial-devoluciones">Historial de devoluciones</h2>
+            <div class="tabla-scroll">
+                <table class="tabla">
+                    <thead><tr><th scope="col">Fecha</th><th scope="col">SKU</th>
+                        <th scope="col" class="num">Unidades</th><th scope="col">Motivo</th></tr></thead>
+                    <tbody><tr th:each="d : ${devoluciones}">
+                        <td th:text="${d.fechaTexto()}">06/11/2026 19:30</td>
+                        <td th:text="${d.sku}">POL-M-AZU</td>
+                        <td class="num" th:text="${d.cantidad}">1</td>
+                        <td th:text="${d.motivo}">Talla incorrecta</td>
+                    </tr></tbody>
+                </table>
+            </div>
+        </section>
 
         <dl class="totales">
             <div><dt>Subtotal</dt><dd><span th:replace="~{fragmentos :: soles(${venta.subtotal})}">S/ 0.00</span></dd></div>
