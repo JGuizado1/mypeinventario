@@ -42,7 +42,7 @@
                     </div>
                     <div class="campo">
                         <label for="celular">Celular (opcional)</label>
-                        <input id="celular" name="celular" type="tel" inputmode="numeric" th:value="${celular}">
+                        <input id="celular" name="celular" type="tel" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" title="Ingrese exactamente 9 dígitos" th:value="${celular}">
                         <span class="ayuda">9 dígitos.</span>
                     </div>
                 </div>
@@ -51,5 +51,6 @@
         </form>
     </main>
 </div>
+<script th:src="@{/js/celular.js}" defer></script>
 </body>
 </html>
