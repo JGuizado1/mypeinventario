@@ -41,20 +41,20 @@
                 <div class="rejilla">
                     <div class="campo">
                         <label for="razonSocial">Razón social</label>
-                        <input id="razonSocial" name="razonSocial" type="text" required th:value="${razonSocial}">
+                        <input maxlength="150" id="razonSocial" name="razonSocial" type="text" required th:value="${razonSocial}">
                     </div>
                     <div class="campo">
                         <label for="ruc">RUC</label>
-                        <input id="ruc" name="ruc" type="text" inputmode="numeric" required th:value="${ruc}">
+                        <input id="ruc" name="ruc" type="text" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" title="El RUC tiene 11 dígitos" required th:value="${ruc}">
                         <span class="ayuda">11 dígitos.</span>
                     </div>
                     <div class="campo">
                         <label for="contacto">Persona de contacto</label>
-                        <input id="contacto" name="contacto" type="text" required th:value="${contacto}">
+                        <input maxlength="100" id="contacto" name="contacto" type="text" required th:value="${contacto}">
                     </div>
                     <div class="campo">
                         <label for="correo">Correo</label>
-                        <input id="correo" name="correo" type="email" required th:value="${correo}">
+                        <input maxlength="120" id="correo" name="correo" type="email" required th:value="${correo}">
                     </div>
                     <div class="campo">
                         <label for="celular">Celular (opcional)</label>

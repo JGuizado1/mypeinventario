@@ -57,12 +57,12 @@
                         </div>
                         <div class="campo">
                             <label for="cantidad">Cantidad de unidades</label>
-                            <input id="cantidad" name="cantidad" type="number" min="1" step="1" inputmode="numeric"
+                            <input max="99999" id="cantidad" name="cantidad" type="number" min="1" step="1" inputmode="numeric"
                                    required th:value="${form.cantidad}">
                         </div>
                         <div class="campo ancho">
                             <label for="motivo">Motivo</label>
-                            <input id="motivo" name="motivo" type="text" required th:value="${form.motivo}">
+                            <input maxlength="255" id="motivo" name="motivo" type="text" required th:value="${form.motivo}">
                             <span class="ayuda">Por ejemplo: mercadería dañada, error de conteo, muestra regalada.</span>
                         </div>
                     </div>

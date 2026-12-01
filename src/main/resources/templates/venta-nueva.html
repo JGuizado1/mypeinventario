@@ -44,7 +44,7 @@
                     </div>
                     <div class="campo">
                         <label for="descuentoMonto">Descuento en S/ (opcional)</label>
-                        <input id="descuentoMonto" name="descuentoMonto" type="number" step="0.01" min="0"
+                        <input max="99999.99" id="descuentoMonto" name="descuentoMonto" type="number" step="0.01" min="0"
                                inputmode="decimal" th:value="${form.descuentoMonto}">
                         <span class="ayuda">Si pones los dos, primero se resta el porcentaje.</span>
                     </div>

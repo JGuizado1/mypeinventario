@@ -56,7 +56,7 @@
                                 <td th:text="${v.sku}">POL-M-AZU</td>
                                 <td class="num" th:text="${contados[v.id] != null} ? ${contados[v.id].stockSistema} : ${v.stock}">0</td>
                                 <td th:if="${contados[v.id] == null}">
-                                    <input class="entrada-chica" type="number" min="0" step="1" inputmode="numeric"
+                                    <input class="entrada-chica" type="number" min="0" max="99999" step="1" inputmode="numeric"
                                            th:name="${'conteo-' + v.id}"
                                            th:value="${conteos['conteo-' + v.id]}"
                                            th:attr="aria-label=${'Unidades contadas de ' + p.nombre + ' ' + v.sku}">

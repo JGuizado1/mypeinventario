@@ -17,11 +17,11 @@
                 <div class="rejilla">
                     <div class="campo ancho">
                         <label for="nombre">Nombre</label>
-                        <input id="nombre" name="nombre" type="text" required autofocus th:value="${form.nombre}">
+                        <input maxlength="150" id="nombre" name="nombre" type="text" required autofocus th:value="${form.nombre}">
                     </div>
                     <div class="campo ancho">
                         <label for="descripcion">Descripción (opcional)</label>
-                        <input id="descripcion" name="descripcion" type="text" th:value="${form.descripcion}">
+                        <input maxlength="255" id="descripcion" name="descripcion" type="text" th:value="${form.descripcion}">
                     </div>
                     <div class="campo">
                         <label for="categoriaId">Categoría</label>

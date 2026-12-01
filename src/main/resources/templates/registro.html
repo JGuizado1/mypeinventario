@@ -9,16 +9,16 @@
         <p class="error" role="alert" th:if="${error}" th:text="${error}">Error</p>
         <form class="campos" method="post" th:action="@{/registro}">
             <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" required autofocus autocomplete="name"
+            <input maxlength="100" id="nombre" name="nombre" type="text" required autofocus autocomplete="name"
                    th:value="${nombre}">
             <label for="correo">Correo</label>
-            <input id="correo" name="correo" type="email" required autocomplete="username" th:value="${correo}">
+            <input maxlength="120" id="correo" name="correo" type="email" required autocomplete="username" th:value="${correo}">
             <label for="celular">Celular (opcional)</label>
             <input id="celular" name="celular" type="tel" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" title="Ingrese exactamente 9 dígitos"
                    autocomplete="tel" th:value="${celular}">
             <p class="ayuda">9 dígitos, sin espacios.</p>
             <label for="contrasena">Contraseña</label>
-            <input id="contrasena" name="contrasena" type="password" required minlength="8"
+            <input maxlength="72" id="contrasena" name="contrasena" type="password" required minlength="8"
                    autocomplete="new-password">
             <p class="ayuda">Mínimo 8 caracteres.</p>
             <button class="btn" type="submit">Crear cuenta</button>

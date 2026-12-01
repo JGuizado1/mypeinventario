@@ -9,10 +9,10 @@
         <p class="error" role="alert" th:if="${error}" th:text="${error}">Error</p>
         <form class="campos" method="post" th:action="@{/login}">
             <label for="correo">Correo</label>
-            <input id="correo" name="correo" type="email" required autofocus autocomplete="username"
+            <input maxlength="120" id="correo" name="correo" type="email" required autofocus autocomplete="username"
                    th:value="${correo}">
             <label for="contrasena">Contraseña</label>
-            <input id="contrasena" name="contrasena" type="password" required autocomplete="current-password">
+            <input maxlength="72" id="contrasena" name="contrasena" type="password" required autocomplete="current-password">
             <button class="btn" type="submit">Entrar</button>
         </form>
         <p class="aparte">¿Aún no tienes cuenta? <a th:href="@{/registro}">Crear cuenta</a></p>

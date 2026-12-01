@@ -55,12 +55,12 @@
                     </td>
                     <td class="num" th:text="${v.stockMinimo}">5</td>
                     <td>
-                        <input class="entrada-chica" type="number" step="0.01" min="0" name="precioCompra"
+                        <input max="99999.99" class="entrada-chica" type="number" step="0.01" min="0" name="precioCompra"
                                th:value="${v.precioCompra}"
                                th:attr="form=${'precios-' + v.id},aria-label=${'Precio de compra de ' + v.sku}">
                     </td>
                     <td>
-                        <input class="entrada-chica" type="number" step="0.01" min="0.01" name="precioVenta" required
+                        <input max="99999.99" class="entrada-chica" type="number" step="0.01" min="0.01" name="precioVenta" required
                                th:value="${v.precioVenta}"
                                th:attr="form=${'precios-' + v.id},aria-label=${'Precio de venta de ' + v.sku}">
                     </td>

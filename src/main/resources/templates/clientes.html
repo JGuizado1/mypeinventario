@@ -33,11 +33,11 @@
                 <div class="rejilla">
                     <div class="campo">
                         <label for="nombre">Nombre</label>
-                        <input id="nombre" name="nombre" type="text" required th:value="${nombre}">
+                        <input maxlength="255" id="nombre" name="nombre" type="text" required th:value="${nombre}">
                     </div>
                     <div class="campo">
                         <label for="documento">DNI o RUC (opcional)</label>
-                        <input id="documento" name="documento" type="text" inputmode="numeric" th:value="${documento}">
+                        <input id="documento" name="documento" type="text" inputmode="numeric" maxlength="11" pattern="([0-9]{8}|[0-9]{11})" title="Ingrese 8 dígitos (DNI) u 11 dígitos (RUC)" th:value="${documento}">
                         <span class="ayuda">8 dígitos para DNI, 11 para RUC.</span>
                     </div>
                     <div class="campo">

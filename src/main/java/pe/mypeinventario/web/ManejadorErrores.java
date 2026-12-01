@@ -1,5 +1,6 @@
 package pe.mypeinventario.web;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -25,6 +26,16 @@ public class ManejadorErrores {
     public String operacionInvalida(MypeInventarioException e, Model model) {
         model.addAttribute("titulo", "No se pudo completar la operación");
         model.addAttribute("mensaje", e.getMessage());
+        return "error";
+    }
+
+    /** Red de seguridad: un valor demasiado largo o repetido se explica en vez de mostrar un error genérico. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String datosNoValidos(Model model) {
+        model.addAttribute("titulo", "Los datos no son válidos");
+        model.addAttribute("mensaje",
+                "Algún valor es demasiado largo, está repetido o no cumple el formato. Revisa el formulario.");
         return "error";
     }
 }

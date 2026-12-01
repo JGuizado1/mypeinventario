@@ -34,7 +34,7 @@
                 <div class="rejilla">
                     <div class="campo">
                         <label for="nombreCategoria">Nombre</label>
-                        <input id="nombreCategoria" name="nombre" type="text" required th:value="${nombreCategoria}">
+                        <input maxlength="80" id="nombreCategoria" name="nombre" type="text" required th:value="${nombreCategoria}">
                     </div>
                     <div class="campo">
                         <label for="padreId">Dentro de (opcional)</label>
@@ -45,7 +45,7 @@
                     </div>
                     <div class="campo ancho">
                         <label for="descripcionCategoria">Descripción (opcional)</label>
-                        <input id="descripcionCategoria" name="descripcion" type="text"
+                        <input maxlength="255" id="descripcionCategoria" name="descripcion" type="text"
                                th:value="${descripcionCategoria}">
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                 <div class="rejilla">
                     <div class="campo">
                         <label for="nombreMarca">Nombre</label>
-                        <input id="nombreMarca" name="nombre" type="text" required th:value="${nombreMarca}">
+                        <input id="nombreMarca" name="nombre" type="text" maxlength="80" required th:value="${nombreMarca}">
                     </div>
                 </div>
                 <button class="btn btn-principal" type="submit">Crear marca</button>

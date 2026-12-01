@@ -40,6 +40,17 @@ final class Validaciones {
         return limpio;
     }
 
+    private static String descripcion(int... largos) {
+        StringBuilder texto = new StringBuilder();
+        for (int i = 0; i < largos.length; i++) {
+            if (i > 0) {
+                texto.append(i == largos.length - 1 ? " u " : ", ");
+            }
+            texto.append(largos[i]);
+        }
+        return texto.toString();
+    }
+
     static String digitosExactos(String valor, String nombre, int... largos) {
         String limpio = exigirTexto(valor, "El " + nombre + " es obligatorio");
         for (int largo : largos) {
@@ -47,6 +58,6 @@ final class Validaciones {
                 return limpio;
             }
         }
-        throw new OperacionInvalidaException("El " + nombre + " no tiene un formato válido");
+        throw new OperacionInvalidaException("El " + nombre + " debe tener " + descripcion(largos) + " dígitos");
     }
 }
