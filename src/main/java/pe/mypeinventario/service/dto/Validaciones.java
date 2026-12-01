@@ -8,6 +8,8 @@ final class Validaciones {
 
     private static final Pattern CORREO = Pattern.compile("^[^@\\s]+@[^@\\s.]+\\.[^@\\s]+$");
     private static final Pattern CELULAR = Pattern.compile("\\d{9}");
+    /** Letras (con tildes y ñ), espacios y los signos . ' & , - ; sin dígitos. */
+    private static final Pattern SOLO_LETRAS = Pattern.compile("[\\p{L}][\\p{L} .'&,-]*");
 
     private Validaciones() {
     }
@@ -28,6 +30,15 @@ final class Validaciones {
         String limpio = exigirTexto(correo, "El correo es obligatorio").toLowerCase();
         if (!CORREO.matcher(limpio).matches()) {
             throw new OperacionInvalidaException("El correo no tiene un formato válido");
+        }
+        return limpio;
+    }
+
+    /** @return el texto sin espacios sobrantes, exigiendo que no contenga dígitos ni símbolos raros */
+    static String textoSinNumeros(String texto, String mensajeVacio, String etiqueta) {
+        String limpio = exigirTexto(texto, mensajeVacio);
+        if (!SOLO_LETRAS.matcher(limpio).matches()) {
+            throw new OperacionInvalidaException(etiqueta + " solo puede tener letras y espacios, sin números");
         }
         return limpio;
     }

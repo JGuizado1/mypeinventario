@@ -13,10 +13,10 @@ public record SolicitudProveedor(String contacto, String correo, String celular,
                                  String razonSocial, String ruc) {
 
     public SolicitudProveedor {
-        contacto = Validaciones.exigirTexto(contacto, "El contacto es obligatorio");
+        contacto = Validaciones.textoSinNumeros(contacto, "El contacto es obligatorio", "El contacto");
         correo = Validaciones.correoValido(correo);
         celular = Validaciones.celularOpcional(celular);
-        razonSocial = Validaciones.exigirTexto(razonSocial, "La razón social es obligatoria");
+        razonSocial = Validaciones.textoSinNumeros(razonSocial, "La razón social es obligatoria", "La razón social");
         ruc = Validaciones.digitosExactos(ruc, "RUC", 11);
     }
 }

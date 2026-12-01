@@ -15,7 +15,7 @@ public record SolicitudRegistro(String nombre, String correo, String celular, St
     private static final int LARGO_MINIMO = 8;
 
     public SolicitudRegistro {
-        nombre = Validaciones.exigirTexto(nombre, "El nombre es obligatorio");
+        nombre = Validaciones.textoSinNumeros(nombre, "El nombre es obligatorio", "El nombre");
         correo = Validaciones.correoValido(correo);
         celular = Validaciones.celularOpcional(celular);
         if (contrasena == null || contrasena.length() < LARGO_MINIMO) {

@@ -9,7 +9,7 @@
         <p class="error" role="alert" th:if="${error}" th:text="${error}">Error</p>
         <form class="campos" method="post" th:action="@{/registro}">
             <label for="nombre">Nombre</label>
-            <input maxlength="100" id="nombre" name="nombre" type="text" required autofocus autocomplete="name"
+            <input maxlength="100" pattern="[^0-9]+" title="Solo letras y espacios, sin números" id="nombre" name="nombre" type="text" required autofocus autocomplete="name"
                    th:value="${nombre}">
             <label for="correo">Correo</label>
             <input maxlength="120" id="correo" name="correo" type="email" required autocomplete="username" th:value="${correo}">

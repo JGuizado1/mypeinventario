@@ -74,5 +74,8 @@ class ClienteServiceTest {
                 .isInstanceOf(OperacionInvalidaException.class);
         assertThatThrownBy(() -> new SolicitudCliente(null, "Ana", null, null))
                 .isInstanceOf(OperacionInvalidaException.class);
+        assertThatThrownBy(() -> new SolicitudCliente(tienda1Id, "Ana 123", null, null))
+                .isInstanceOf(OperacionInvalidaException.class)
+                .hasMessageContaining("sin números");
     }
 }

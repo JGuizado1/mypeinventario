@@ -33,7 +33,7 @@
                 <div class="rejilla">
                     <div class="campo">
                         <label for="nombre">Nombre</label>
-                        <input maxlength="255" id="nombre" name="nombre" type="text" required th:value="${nombre}">
+                        <input pattern="[^0-9]+" title="Solo letras y espacios, sin números" maxlength="255" id="nombre" name="nombre" type="text" required th:value="${nombre}">
                     </div>
                     <div class="campo">
                         <label for="documento">DNI o RUC (opcional)</label>

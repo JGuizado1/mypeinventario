@@ -41,7 +41,7 @@
                 <div class="rejilla">
                     <div class="campo">
                         <label for="razonSocial">Razón social</label>
-                        <input maxlength="150" id="razonSocial" name="razonSocial" type="text" required th:value="${razonSocial}">
+                        <input pattern="[^0-9]+" title="Solo letras y espacios, sin números" maxlength="150" id="razonSocial" name="razonSocial" type="text" required th:value="${razonSocial}">
                     </div>
                     <div class="campo">
                         <label for="ruc">RUC</label>
@@ -50,7 +50,7 @@
                     </div>
                     <div class="campo">
                         <label for="contacto">Persona de contacto</label>
-                        <input maxlength="100" id="contacto" name="contacto" type="text" required th:value="${contacto}">
+                        <input pattern="[^0-9]+" title="Solo letras y espacios, sin números" maxlength="100" id="contacto" name="contacto" type="text" required th:value="${contacto}">
                     </div>
                     <div class="campo">
                         <label for="correo">Correo</label>

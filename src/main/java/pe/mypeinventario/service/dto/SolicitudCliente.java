@@ -16,7 +16,7 @@ public record SolicitudCliente(Long tiendaId, String nombre, String celular, Str
         if (tiendaId == null) {
             throw new OperacionInvalidaException("La tienda es obligatoria");
         }
-        nombre = Validaciones.exigirTexto(nombre, "El nombre del cliente es obligatorio");
+        nombre = Validaciones.textoSinNumeros(nombre, "El nombre del cliente es obligatorio", "El nombre");
         celular = Validaciones.celularOpcional(celular);
         documento = Validaciones.textoOpcional(documento) == null
                 ? null : Validaciones.digitosExactos(documento, "documento", 8, 11);

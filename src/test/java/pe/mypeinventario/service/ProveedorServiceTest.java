@@ -53,5 +53,8 @@ class ProveedorServiceTest {
                 .isInstanceOf(OperacionInvalidaException.class);
         assertThatThrownBy(() -> proveedor("Textiles SAC", "20123456789", "sin-arroba"))
                 .isInstanceOf(OperacionInvalidaException.class);
+        assertThatThrownBy(() -> proveedor("Textiles 99 SAC", "20123456789", "a@gamarra.pe"))
+                .isInstanceOf(OperacionInvalidaException.class)
+                .hasMessageContaining("sin números");
     }
 }
