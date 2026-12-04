@@ -25,4 +25,4 @@ Las ventas, compras y devoluciones registran movimientos de inventario. Las aler
 | `mvn clean verify` | Compilación, pruebas y reporte JaCoCo en `target/site/jacoco/index.html`. |
 | `mvn javadoc:javadoc` | Javadoc HTML en `target/reports/apidocs/index.html`. |
 
-Las reglas de negocio, parámetros, excepciones y relaciones se explican en el Javadoc de las interfaces de servicio y clases clave. Para el mapa de paquetes y la aplicación concreta de SOLID y patrones, ver [Arquitectura y SOLID](arquitectura-y-solid.md). Para exponer el sistema de principio a fin, ver [Demostración](demostracion.md).
+Las reglas de negocio, parámetros, excepciones y relaciones se explican en el Javadoc de las interfaces de servicio y clases clave. Para el mapa de paquetes y la aplicación concreta de SOLID y patrones, ver [Arquitectura y SOLID](docs/arquitectura-y-solid.md). Para exponer el sistema de principio a fin, ver [Demostración](docs/demostracion.md).
